@@ -10,6 +10,9 @@ pydantic-settings>=2.2.0,<3
 # Whisper y procesamiento de audio (faster-whisper con CTranslate2)
 # faster-whisper es mucho más rápido que openai-whisper y soporta cuantización
 faster-whisper>=1.0.0
+# PyAV 19 eliminó el parámetro av.open(metadata_errors=...), que faster-whisper (<=1.2.1)
+# todavía usa al decodificar audio: con av>=19 /whisper/audio-to-text responde 500.
+av>=11,<19
 ctranslate2>=4.0.0
 huggingface-hub>=0.21
 tokenizers>=0.13
